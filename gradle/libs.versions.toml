@@ -7,6 +7,7 @@ androidxActivity = "1.9.3"
 androidxAppCompat = "1.8.0"
 androidxBrowser = "1.10.0"
 androidxComposeBom = "2025.09.01"
+# 1.4.0+ requires minSdk 24
 androidxComposeMaterial3Adaptive = "1.1.0-rc01"
 androidxComposeMaterial3AdaptiveNavigation3 = "1.3.0-alpha04"
 androidxComposeRuntimeTracing = "1.7.6"

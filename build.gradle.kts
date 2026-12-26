@@ -21,6 +21,30 @@
  * an unlisted plugin will have that plugin and its dependencies _appended_ to the classpath, not
  * replacing pre-existing dependencies.
  */
+buildscript {
+    configurations.classpath {
+        resolutionStrategy.eachDependency {
+            when (requested.group) {
+                "io.netty" -> if (requested.version?.startsWith("4.1.") == true) {
+                    useVersion("4.1.137.Final")
+                    because("security: fix transitive Netty CVEs in build classpath")
+                }
+                "org.bouncycastle" -> if (requested.name.endsWith("-jdk18on")) {
+                    useVersion("1.85")
+                    because("security: fix critical BouncyCastle CVEs in build classpath")
+                }
+            }
+            when ("${requested.group}:${requested.name}") {
+                "org.jsoup:jsoup" -> useVersion("1.23.2")
+                "org.jdom:jdom2" -> useVersion("2.0.6.1")
+                "org.bitbucket.b_c:jose4j" -> useVersion("0.9.6")
+                "org.apache.commons:commons-lang3" -> useVersion("3.18.0")
+                "org.apache.httpcomponents:httpclient" -> useVersion("4.5.14")
+            }
+        }
+    }
+}
+
 plugins {
     alias(libs.plugins.android.application) apply false
     alias(libs.plugins.android.library) apply false
